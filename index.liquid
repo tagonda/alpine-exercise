@@ -1,7 +1,24 @@
 ---
 layout: layout.liquid
-title: 11ty Boilerplate
+title: Random Name Generator
 ---
 
-<h1>Yet Another 11ty <strong>Boilerplate</strong></h1>
-<img alt="pine" src="/images/pine.png" width="50" />
+<div x-data="nameGenerator()">
+  <h1 x-text="displayName">Click the button!</h1>
+  
+  <button @click="generateRandomName()">Generate Random Name</button>
+</div>
+
+<script>
+  function nameGenerator() {
+    return {
+      names: ['Tess', 'Evan', 'Tyler', 'Joey', 'Luna', 'Aya', 'Jeff', 'Jack', 'Mara', 'Abby'],
+      displayName: 'Click the button!',
+      
+      generateRandomName() {
+        const randomIndex = Math.floor(Math.random() * this.names.length);
+        this.displayName = this.names[randomIndex];
+      }
+    }
+  }
+</script>
